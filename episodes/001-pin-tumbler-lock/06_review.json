@@ -1,0 +1,33 @@
+{
+  "episode_id": "001-pin-tumbler-lock",
+  "reviewer": "Gemini Multimodal Blind Review (Stage 6)",
+  "reviewed_artifacts": [
+    "05_render/draft.mp4 (frames @ 0.5fps + full audio track)",
+    "05_render/contact_sheet.png (high-res 6x6)",
+    "05_render/safe_zone_check.png (high-res 4-panel Douyin UI overlay)",
+    "05_render/cover_3x4.png (high-res 1080x1440)"
+  ],
+  "mute_2s_scroller_verdict": {
+    "passed": true,
+    "frame0_no_fade": true,
+    "hook_legibility": "优秀：Frame 0 无淡入直接呈现五组黄铜弹子锁纵剖面、2 号齿 Δ=0.5mm 标尺与顶部「差 0.5 毫米，死活拧不动？」；0.5s 扭动卡死并亮红标，静音 2 秒内即可看懂核心悬念。",
+    "safe_zone_compliance": "通过：顶部 230px、右侧交互栏（x>915, y>880）及底部文案区（y>1560）全程零遮挡、零压字。",
+    "mute_comprehension_estimate": "85%+（远超 70% 基线：反例单销一捅就开、焊死、一刀切两段、双向卡死放大镜、真钥匙齐平发光与 90° 端视图解锁均无需声音即可读懂）。"
+  },
+  "full_audio_viewer_verdict": {
+    "passed": true,
+    "narration_sync": "精准：基于先出旁白毫秒时间轴再驱动画面，13 句旁白与场景切换、金属拟音落点（插钥匙、弹子起伏咔哒声、卡死撞击、剪切线点亮提示音、旋转解锁与锁舌缩回）严丝合缝。",
+    "physics_and_guardrails": "100% 符合 02_factcheck.json：上置弹子方向一致，二号深槽导致上弹子下挂卡线、四号高齿导致下弹子顶入锁体卡线，真钥匙五道接缝齐平后切入端视图旋转 90° 带动锁舌缩回，组合矩阵展示 6,306 种有效齿形（相邻差 ≤ 4 档）。",
+    "loudness_balance": "通过：-16.0 LUFS / -3.22 dBTP，旁白清晰前置，底噪脉冲与金属拟音层次分明不抢戏。"
+  },
+  "issues": {
+    "p0": [],
+    "p1": [],
+    "p2_notes": [
+      "Stage 4A 因阿里百炼账户当前欠费（Arrearage），已自动降级使用 edge-tts（zh-CN-YunjianNeural，+2%）；后续百炼充值后可一键重跑 Stage 4A 替换音色并复跑 Stage 4C。",
+      "3:4 封面 2 号弹簧上的取景框线条干净利落，与正片 0.5mm 焦点呼应良好。"
+    ]
+  },
+  "requires_rework": false,
+  "approved_for_release": true
+}

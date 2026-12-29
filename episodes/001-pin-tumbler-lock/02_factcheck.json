@@ -1,0 +1,140 @@
+{
+  "episode_id": "001-pin-tumbler-lock",
+  "scope": "经典住宅用单排五组黄铜弹子锁。每组一枚下弹子、一枚上弹子和一根弹簧。只讨论普通单一开启高度的结构，不含总钥匙系统的中间弹子或额外锁定机构。",
+  "verified_anatomy": {
+    "hull": "锁体",
+    "plug": "锁芯",
+    "shear_line": "剪切线",
+    "key_pin": "下弹子",
+    "driver_pin": "上弹子",
+    "spring": "弹子弹簧",
+    "keyway": "钥匙槽",
+    "cam_or_bolt": "尾翼与锁舌"
+  },
+  "orientation_convention": {
+    "locked": true,
+    "view": "锁芯未转动时沿轴线纵剖。Canvas 原点在左上，x 向右增大，y 向下增大。锁体指固定外壳（housing / shell），锁芯指里面能转动的圆柱。",
+    "pins": "五组弹子都在钥匙槽上方。从上到下依次为弹子弹簧、上弹子、下弹子、钥匙片。弹簧向下压上弹子，上弹子再压下弹子。",
+    "key": "钥匙柄在左，尖端朝右，齿口朝上。钥匙沿锁芯内的钥匙槽从左向右水平插入。下弹子的圆头或锥头贴着钥匙片上缘，顺斜坡升降，插到底时落在各自齿位的承托面上。",
+    "shear_line": "锁芯外圆与锁体内孔之间是圆柱形配合面。纵剖图只标出弹子孔穿过的上侧边界，画成固定水平线。移动的是每对弹子的接缝。"
+  },
+  "bidirectional_jam_physics": {
+    "comparison": "同一把锁、同一齿位、同样插到底，另四组均正确。以正确钥匙为基准，从钥匙坯上缘向下量切深。切得越深，该处剩余高度越低。两种错位都取超出实际可转动余量的例子。",
+    "canvas": {
+      "before_rotation": "yContact 是插到底后下弹子尖端的接触点坐标，keyPinLengthPx 是该下弹子的固定长度。ySeam 是下弹子顶面和上弹子底面的共同坐标，yShear 是剪切线坐标。",
+      "depth_error_mm": "actualDepthMm - correctDepthMm",
+      "seam_y_px": "ySeam = yContact - keyPinLengthPx",
+      "signed_offset_px": "ySeam - yShear = depthErrorMm * pxPerMm",
+      "sign_rule": "pxPerMm 取正值。偏移为正，接缝在线下。偏移为负，接缝在线上方。只高亮横跨界面的那枚弹子，扭动时它的侧面抵住孔壁，阻止锁芯继续转动。"
+    },
+    "deep_cut_low_valley": {
+      "script": "齿槽切得太深，钥匙片这里太低，下弹子没顶够高。上弹子还向下伸进锁芯，锁芯就卡住了。",
+      "depth_error_mm": 0.5,
+      "blade_height_error_mm": -0.5,
+      "condition": "ySeam > yShear",
+      "blocking_pin": "driver_pin",
+      "crossing": "锁体 → 向下越过剪切线 → 锁芯",
+      "plug_can_rotate": false
+    },
+    "shallow_cut_high_peak": {
+      "script": "齿槽切得太浅，这个齿就太高。下弹子被顶得太高，自己向上伸进锁体，锁芯照样卡住。",
+      "depth_error_mm": -0.5,
+      "blade_height_error_mm": 0.5,
+      "condition": "ySeam < yShear",
+      "blocking_pin": "key_pin",
+      "crossing": "锁芯 → 向上越过剪切线 → 锁体",
+      "plug_can_rotate": false
+    },
+    "exact_cut": {
+      "script": "五组下弹子的顶面都和剪切线齐平。上弹子全留在锁体里，下弹子全留在锁芯里。没有一枚弹子横跨两边，手一拧，锁芯就能顺畅转动。",
+      "depth_error_mm": 0,
+      "blade_height_error_mm": 0,
+      "condition": "五组同时满足 ySeam = yShear（理想剖面）",
+      "blocking_pin": null,
+      "crossing": "无",
+      "plug_can_rotate": true
+    }
+  },
+  "tolerance_and_scale": {
+    "depth_increment": {
+      "definition": "档距指同一齿位两个相邻标称深度的高度差。约 0.38–0.50 毫米可代表部分规格，另有更大的档距。",
+      "schlage_rule_15": "单个标称刻度 0.015 英寸，即 0.381 毫米。采用双档递进的配钥系统会跨两格选码。",
+      "kwikset_conventional": "传统弹子系列每档 0.023 英寸，即 0.5842 毫米，约 0.584 毫米。",
+      "evva_op_type_a": "五齿位样本的实测档距为 0.5 毫米。",
+      "chinese_brass_5_pin": "中国专利 CN2761775Y 的背景技术举过传统弹子锁 0.4–0.5 毫米级差的例子。本片的五组黄铜锁芯按此量级示意，不把它说成国产五组黄铜锁的统一规格。"
+    },
+    "half_mm_hook": {
+      "approved": "一个齿位差半毫米，怎么就拧不动了？",
+      "measurement": "差半毫米指同一齿位相对正确齿高的竖直偏差。画面叠加正确轮廓虚线，竖向标注约 0.5 毫米，勿量相邻齿间的水平距离。",
+      "tolerance": "档距、加工公差和能否转动的临界偏差是三个量。实际间隙、倒角和磨损会影响能否转动。可说「差半毫米，就可能拧不动」，避免「一丝不差才能开」或「所有锁的公差都是半毫米」。"
+    },
+    "combination_math": {
+      "positions": 5,
+      "depth_options": [5, 6],
+      "unrestricted": "每位可独立选档时，5⁵ = 3125，6⁵ = 7776。",
+      "macs": "MACS 限制相邻两齿允许相差的最大档数。落差过大时，深槽的斜坡可能切掉邻齿的承托面。",
+      "example": {
+        "system": "传统 Kwikset 0.023 英寸系列，取普通 1 至 6 档",
+        "max_adjacent_difference": 4,
+        "counting_rule": "枚举五位有序齿码，只保留四对相邻齿的档号之差绝对值都不超过 4 的序列。",
+        "valid_counts_by_length_1_to_5": [6, 34, 194, 1106, 6306],
+        "valid_bittings": 6306
+      },
+      "approved": "五组弹子，每组有五六档可选，去掉相邻齿落差太大的排法，还能有几千种不同的组合。",
+      "limit": "这里数的是同一系列可设计的不同齿形。厂家还会筛码，不能据此保证每种齿形都互不通开，也不能说一把锁有几千把不同的钥匙能开，或夸成几百万种。"
+    }
+  },
+  "counterexample_validity": {
+    "verdict": "单根实心销的反例在简化模型中成立。",
+    "assumptions": "画一根可上下滑动的短实心销，锁体孔有足够空间容纳整根销和压缩后的弹簧。没有其他止挡或锁定件。",
+    "single_pin": "只有销的下端伸进锁芯时才挡转。只要能接触并托起它，扁铁丝或挑针都可以充当推杆。销的下端退到剪切线，整根销就能收进锁体，锁芯可以转。推杆自身也要停在界面处，不能跨线挡转。",
+    "welded_pin": "若把销固定在横跨剪切线的位置，真钥匙也无法让它让开。",
+    "split_pair": "分成上下两段后，下弹子始终留在钥匙和上弹子之间。顶得不够，上弹子挡转。顶过头，下弹子接替它挡转。正常行程内，只有两段的接缝对准界面才能转。",
+    "visual_limit": "正解镜头保留足够的弹簧压缩余量，同时限制正常行程，不能让整对弹子都缩进锁体。不要把反例说成任意铁丝都能打开真实弹子锁。"
+  },
+  "anti_debunk_guardrails": [
+    "开场标明「经典五组黄铜弹子锁」。五组共十枚弹子，银色和黄铜色用于区分上下两段，不据此断言材质，也不把上置方向推广到所有锁。",
+    "避免「100% 撬不开」或「只有原钥匙能开」。制造偏差会让各组受力先后不同，技术开启可能逐组利用这种差异。结尾可说「五道接缝一起对齐，锁芯才转得动」。",
+    "下弹子接触钥匙的一端画圆头或钝锥头，钥匙尖和齿间留斜坡。插入时弹子依次起伏，弹簧随之压缩或伸展，不能让钥匙穿过弹子。",
+    "本例五枚上弹子等长、两端平，下弹子按齿深配不同长度，允许重复。正确钥匙的深槽配长下弹子，浅槽配短下弹子。换错钥匙时，同一孔内的弹子长度保持不变。",
+    "钥匙沿槽插到底，五组齐平后才施加转矩。切到端视图，钥匙、锁芯和下弹子一起绕插入轴转，锁体、上弹子和弹簧留在原位。尾翼经传动机构带动锁舌缩回。90° 仅为本例示意，收尾若再画五缝齐平，先回到起转前的剖面。"
+  ],
+  "sources": [
+    {
+      "reference": "Kwikset，How a Pin and Tumbler Lock Works，第 1–2 页",
+      "supports": "五组结构、弹子形状和长度、正确与错误钥匙剖面、六档下弹子和 0.023 英寸级差",
+      "url": "https://s7d5.scene7.com/is/content/BDHHI/reykey%20instruction/pin-tumber-locks.pdf#page=1"
+    },
+    {
+      "reference": "CN2761775Y《弹子式锁头的结构改良》，背景技术，PDF 第 4–5 页",
+      "supports": "传统弹子锁的级差示例、加工间隙及两段接触面与锁芯边界的关系",
+      "url": "https://patentimages.storage.googleapis.com/8b/ee/86/5484863cb78740/CN2761775Y.pdf#page=4"
+    },
+    {
+      "reference": "Allegion，Schlage Combinating Rule 15",
+      "supports": "标称刻度和双档递进的区别",
+      "url": "https://kc.allegion.com/kb/article/what-is-schlage-combinating-rule-15"
+    },
+    {
+      "reference": "R. D. Findling，Key Code Recognition，2015，表 1.1",
+      "supports": "EVVA A 型五齿位钥匙的 0.5 毫米实测档距",
+      "url": "https://ambientintelligence.aalto.fi/team_old/findling/pdfs/publications/Findling_15_KeyCodeRecognition.pdf#page=5"
+    },
+    {
+      "reference": "Allegion，Maximum Adjacent Cut Specification",
+      "supports": "相邻齿深差的限制及其几何原因",
+      "url": "https://kc.allegion.com/kb/article/what-is-the-maximum-adjacent-cut-specification-or-macs"
+    },
+    {
+      "reference": "Tyler J. Thomas，Key Bitting Specifications，2025，第 57 页",
+      "supports": "传统 Kwikset 档距与 MACS = 4。6306 为按上述条件独立枚举的结果。",
+      "url": "https://lsamichigan.org/Tech/KeyBittingSpecifications-TylerJThomas.pdf#page=63"
+    },
+    {
+      "reference": "Lockwiki，Pin tumbler，History 与 Principles of operation",
+      "supports": "单销与分体弹子的过抬差异、锁芯及尾翼传动",
+      "url": "https://www.lockwiki.com/index.php/Pin_tumbler"
+    }
+  ],
+  "approved_for_stage_3": true
+}

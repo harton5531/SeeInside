@@ -1,0 +1,13 @@
+{
+  "provider": "cached-mp3",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+2%",
+  "bailian_probe": {
+    "ok": false,
+    "reason": "skipped_cached_sentences"
+  },
+  "total_duration": 62.5,
+  "total_frames": 1875,
+  "sentence_count": 13,
+  "srt_cue_count": 26
+}

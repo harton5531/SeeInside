@@ -16,5 +16,11 @@ __pycache__/
 .env.*
 !.env.example
 
-# Heavy render intermediates
-episodes/*/05_render/
+# Heavy render intermediates & large generated media
+episodes/*/05_render/*
+!episodes/*/05_render/*.cjs
+!episodes/*/05_render/*.py
+episodes/*/04_audio/voice.wav
+episodes/*/04_audio/voice_raw.wav
+episodes/*/outputs/*.mp4
+episodes/*/*_lastmsg.txt

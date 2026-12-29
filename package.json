@@ -1,0 +1,12 @@
+{
+  "name": "seeinside",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SeeInside 2D X-ray blueprint explainer video pipeline",
+  "scripts": {
+    "build:001": "node engine/audio/tts.mjs episodes/001-pin-tumbler-lock && node episodes/001-pin-tumbler-lock/05_render/render.cjs events && python3 episodes/001-pin-tumbler-lock/05_render/mix.py && node episodes/001-pin-tumbler-lock/05_render/render.cjs && python3 engine/checks/check_release.py episodes/001-pin-tumbler-lock && cp episodes/001-pin-tumbler-lock/05_render/draft.mp4 episodes/001-pin-tumbler-lock/outputs/final.mp4 && cp episodes/001-pin-tumbler-lock/05_render/cover_3x4.png episodes/001-pin-tumbler-lock/outputs/cover_3x4.png && cp episodes/001-pin-tumbler-lock/05_render/contact_sheet.png episodes/001-pin-tumbler-lock/outputs/contact_sheet.png && cp episodes/001-pin-tumbler-lock/04_audio/subtitles.srt episodes/001-pin-tumbler-lock/outputs/subtitles.srt"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.68"
+  }
+}

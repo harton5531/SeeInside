@@ -1,0 +1,21 @@
+{
+  "episode_id": "001-pin-tumbler-lock",
+  "series_number": "01",
+  "status": "completed",
+  "codex_config": {
+    "model": "gpt-6.3-astra",
+    "model_reasoning_effort": "ultra",
+    "service_tier": "priority"
+  },
+  "stages": {
+    "stage_1_brief": "done",
+    "stage_2_factcheck": "done",
+    "stage_3_storyboard": "done",
+    "stage_4a_audio": "done",
+    "stage_4b_assets": "skipped_pure_blueprint_geometry",
+    "stage_4c_render": "done",
+    "stage_5_qa": "done",
+    "stage_6_review": "done",
+    "packaging": "done"
+  }
+}

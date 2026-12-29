@@ -1,0 +1,417 @@
+{
+  "episode_id": "001-pin-tumbler-lock",
+  "fps": 30,
+  "total_frames": 1875,
+  "total_duration": 62.5,
+  "sample_rate": 48000,
+  "provider": "cached-mp3",
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+2%",
+  "bailian_probe": {
+    "ok": false,
+    "reason": "skipped_cached_sentences"
+  },
+  "sentences": [
+    {
+      "id": "s01",
+      "act": "hook",
+      "start": 0.12,
+      "end": 3.2698,
+      "duration": 3.1498,
+      "pause_after_ms": 280,
+      "text": "钥匙锯齿差半毫米，插进去就可能拧不动。",
+      "caption_lines": [
+        "钥匙锯齿差半毫米",
+        "插进去就可能拧不动"
+      ],
+      "visual_directive": {
+        "scene": "hook_caliper_jam",
+        "frame0_no_fade": true,
+        "headline": "差 0.5 毫米，死活拧不动？",
+        "description": "Frame 0 零淡入：X 光蓝图纵剖面，黄铜钥匙已插入锁芯，第 2 齿叠加正确轮廓虚线并竖向标注 Δ = 0.5 mm 琥珀金标尺；0.5s 施加扭转箭头，锁芯微震硬卡死，弹子卡阻处闪珊瑚红提示。",
+        "mute_labels": [
+          "Δ 0.5 mm",
+          "卡死"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "torque_jam",
+          "at_progress": 0.45
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "act": "counterexample",
+      "start": 3.5498,
+      "end": 9.3911,
+      "duration": 5.8413,
+      "pause_after_ms": 220,
+      "text": "如果锁里只靠一根实心销，铁丝往上一顶，整根退进锁体，一拧就开。",
+      "caption_lines": [
+        "如果锁里只靠一根实心销",
+        "铁丝一顶，退进锁体一拧就开"
+      ],
+      "visual_directive": {
+        "scene": "naive_single_pin",
+        "headline": "笨办法 1：单根实心销",
+        "description": "简化单销剖面：一根完整实心钢销向下跨过边界卡住锁芯（锁体上方预留充足退让空间）；细扁铁丝沿钥匙槽伸入往上一顶，实心销下端退至剪切线、整根收进锁体，推杆停在界线下，锁芯直接旋转打开，右上角亮珊瑚红章「一捅就开 ❌」。",
+        "mute_labels": [
+          "单根实心销",
+          "一捅就开 ❌"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "wire_slide",
+          "at_progress": 0.35
+        },
+        {
+          "type": "pin_click_single",
+          "at_progress": 0.62
+        },
+        {
+          "type": "unlock_cheap",
+          "at_progress": 0.85
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "act": "counterexample",
+      "start": 9.6111,
+      "end": 12.2411,
+      "duration": 2.63,
+      "pause_after_ms": 340,
+      "text": "可要是焊死，真钥匙也打不开。",
+      "caption_lines": [
+        "可要是焊死",
+        "真钥匙也打不开"
+      ],
+      "visual_directive": {
+        "scene": "naive_welded",
+        "headline": "笨办法 2：直接焊死",
+        "description": "实心销被焊斑锁死在跨线位置，真钥匙插入后试图拧动，锁芯纹丝不动并剧烈抖动，亮出「真钥匙也废 ❌」。",
+        "mute_labels": [
+          "焊死跨线",
+          "真钥匙也废 ❌"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "torque_jam",
+          "at_progress": 0.55
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "act": "solution",
+      "start": 12.5811,
+      "end": 16.5684,
+      "duration": 3.9873,
+      "pause_after_ms": 260,
+      "text": "最绝的巧思，是把每根销子从中间切成两段。",
+      "caption_lines": [
+        "最绝的巧思",
+        "把每根销子从中间切成两段"
+      ],
+      "visual_directive": {
+        "scene": "split_pin_reveal",
+        "headline": "神来之笔：一刀切两段",
+        "description": "单根实心销居中放大，一道琥珀金激光切割线横向划过，销子一分为二：上方转为冷银色「上弹子」，下方转为暖黄铜色「下弹子」（底端带圆润钝锥头），中间露出清晰的水平接缝。",
+        "mute_labels": [
+          "上弹子",
+          "分体接缝",
+          "下弹子"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "laser_split",
+          "at_progress": 0.48
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "act": "solution",
+      "start": 16.8284,
+      "end": 22.8894,
+      "duration": 6.061,
+      "pause_after_ms": 220,
+      "text": "剖开经典五组弹子锁：上面是等长的上弹子，下面是长短不一的下弹子。",
+      "caption_lines": [
+        "剖开经典五组弹子锁",
+        "上弹子等长，下弹子长短不一"
+      ],
+      "visual_directive": {
+        "scene": "anatomy_5pin",
+        "headline": "经典五组黄铜弹子锁",
+        "description": "镜头展开完整 5 组弹子纵剖蓝图：外框标注「锁体」、内部圆柱标注「锁芯」、最上方 5 根螺旋弹簧、下方 5 枚等长冷银上弹子、最下 5 枚长短不一的暖黄铜圆头下弹子（1~5 编号清晰）。",
+        "mute_labels": [
+          "锁体",
+          "弹簧",
+          "上弹子",
+          "下弹子",
+          "锁芯"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "xray_open",
+          "at_progress": 0.15
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "act": "solution",
+      "start": 23.1094,
+      "end": 28.1262,
+      "duration": 5.0168,
+      "pause_after_ms": 300,
+      "text": "没插钥匙时，弹簧把上弹子压过这条剪切线，把锁芯卡死。",
+      "caption_lines": [
+        "没插钥匙时，弹簧压下上弹子",
+        "跨过剪切线，把锁芯卡死"
+      ],
+      "visual_directive": {
+        "scene": "resting_locked",
+        "headline": "静止状态：全线卡死",
+        "description": "高亮锁体与锁芯交界的水平虚线「剪切线」；5 根弹簧下压，所有 5 枚上弹子下半截都探入锁芯内跨过剪切线，5 个跨线点亮珊瑚红阻挡标记，模拟轻轻拧动被彻底锁死。",
+        "mute_labels": [
+          "剪切线",
+          "跨线锁死"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "torque_jam",
+          "at_progress": 0.72
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "act": "solution",
+      "start": 28.4262,
+      "end": 31.2041,
+      "duration": 2.778,
+      "pause_after_ms": 200,
+      "text": "换把错钥匙试试，它会双向卡死。",
+      "caption_lines": [
+        "换把错钥匙试试",
+        "它会双向卡死"
+      ],
+      "visual_directive": {
+        "scene": "wrong_key_insert",
+        "headline": "错误钥匙：双向卡死",
+        "description": "一把错误齿形钥匙从左侧沿钥匙槽水平推入，5 枚圆头下弹子严格贴合钥匙上缘斜坡依次起伏，弹簧同步压缩回弹，依次发出清脆金属轻响，最终插到底停住。",
+        "mute_labels": [
+          "错误钥匙",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "key_slide",
+          "at_progress": 0.12
+        },
+        {
+          "type": "pin_clicks_5",
+          "at_progress": 0.25
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "act": "solution",
+      "start": 31.4041,
+      "end": 35.4825,
+      "duration": 4.0783,
+      "pause_after_ms": 220,
+      "text": "二号槽太深，下弹子没顶够，上弹子还挂在下面。",
+      "caption_lines": [
+        "二号槽太深，下弹子没顶够",
+        "上弹子还挂在下面"
+      ],
+      "visual_directive": {
+        "scene": "wrong_key_too_low",
+        "headline": "槽太深 → 上弹子卡死",
+        "description": "局部高亮并叠加放大标注第 2 组弹子：二号齿槽切太深（虚线标出差 0.5mm 偏低），下弹子顶不够高，接缝低于剪切线，冷银色「上弹子」依然向下伸进锁芯，亮珊瑚红卡阻框。",
+        "mute_labels": [
+          "2号槽太深",
+          "上弹子卡线 ❌"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "jam_alert_low",
+          "at_progress": 0.55
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "act": "solution",
+      "start": 35.7025,
+      "end": 40.3676,
+      "duration": 4.6651,
+      "pause_after_ms": 340,
+      "text": "四号齿太高，下弹子顶过头，捅进锁体，照样卡死。",
+      "caption_lines": [
+        "四号齿太高，下弹子顶过头",
+        "捅进锁体，照样卡死"
+      ],
+      "visual_directive": {
+        "scene": "wrong_key_too_high",
+        "headline": "齿太高 → 下弹子卡死",
+        "description": "高亮第 4 组弹子：四号齿峰太高（切太浅，虚线标出偏高 0.5mm），暖黄铜「下弹子」被顶过头、向上捅过剪切线伸进锁体，同样亮珊瑚红卡阻框；施加扭力，2 号与 4 号同时爆红震颤彻底拧不动。",
+        "mute_labels": [
+          "4号齿太高",
+          "下弹子卡线 ❌"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "jam_alert_high",
+          "at_progress": 0.45
+        },
+        {
+          "type": "torque_jam",
+          "at_progress": 0.8
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "act": "solution",
+      "start": 40.7076,
+      "end": 46.3784,
+      "duration": 5.6708,
+      "pause_after_ms": 220,
+      "text": "只有真钥匙推进去，五组下弹子依次起伏，顶面刚好全落在这条线上。",
+      "caption_lines": [
+        "只有真钥匙推进去",
+        "五组顶面刚好全落在这条线上"
+      ],
+      "visual_directive": {
+        "scene": "right_key_align",
+        "headline": "真钥匙：五道接缝齐平",
+        "description": "错钥匙平滑抽出，正确齿形黄铜钥匙从左向右推进，5 枚圆头下弹子顺着斜坡真实起伏；插到底的瞬间，5 组上下弹子的接缝严丝合缝全部落回水平剪切线，剪切线轰然点亮成炽热琥珀金光束。",
+        "mute_labels": [
+          "正确钥匙",
+          "剪切线对齐 ✓"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "key_slide",
+          "at_progress": 0.1
+        },
+        {
+          "type": "pin_clicks_5",
+          "at_progress": 0.28
+        },
+        {
+          "type": "shear_ignite",
+          "at_progress": 0.82
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "act": "solution",
+      "start": 46.5984,
+      "end": 51.6305,
+      "duration": 5.0321,
+      "pause_after_ms": 260,
+      "text": "五道接缝齐刷刷对准剪切线，一拧，锁芯带锁舌顺畅打开。",
+      "caption_lines": [
+        "五道接缝齐刷刷对准剪切线",
+        "一拧，锁芯带锁舌顺畅打开"
+      ],
+      "visual_directive": {
+        "scene": "plug_rotate_unlock",
+        "headline": "剪切线打通 · 旋转解锁",
+        "description": "纵剖面平滑切入/同框联动右侧端视图（轴向截面）：上弹子与弹簧稳稳留在锁体中，钥匙、锁芯与下弹子作为一个整体绕轴顺时针顺滑旋转 90°（蓝图角度刻度 0° → 90°），下方尾翼带动锁舌干脆缩回，琥珀金解锁光环扩散。",
+        "mute_labels": [
+          "0° → 90°",
+          "锁舌缩回 ✓"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "plug_rotate",
+          "at_progress": 0.42
+        },
+        {
+          "type": "bolt_retract",
+          "at_progress": 0.72
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "act": "solution",
+      "start": 51.8905,
+      "end": 56.7639,
+      "duration": 4.8734,
+      "pause_after_ms": 320,
+      "text": "五组弹子配五六档齿高，就能组合出几千种不同齿形。",
+      "caption_lines": [
+        "五组弹子配五六档齿高",
+        "就能组合出几千种不同齿形"
+      ],
+      "visual_directive": {
+        "scene": "combination_matrix",
+        "headline": "纯机械密码矩阵",
+        "description": "回到纵剖蓝图，5 组弹子上方浮现极简档位标尺（1~6 档），钥匙齿形在合法组合间高速翻滚切换，数字计数器平滑跳至「数千种有效齿形」，直观展示半毫米级高度差如何撑起机械密码空间。",
+        "mute_labels": [
+          "5 组 × 5~6 档",
+          "数千种齿形"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "matrix_ticks",
+          "at_progress": 0.2
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "act": "ending",
+      "start": 57.0839,
+      "end": 61.7837,
+      "duration": 4.6997,
+      "pause_after_ms": 400,
+      "text": "不插电，也没芯片，五道接缝一起对齐，锁芯才为你让路。",
+      "caption_lines": [
+        "不插电，也没芯片",
+        "五道接缝一起对齐，锁芯才为你让路"
+      ],
+      "visual_directive": {
+        "scene": "closing_blueprint",
+        "headline": "SeeInside · 01",
+        "description": "回到起转前五缝齐平的极简蓝图纵剖面，镜头微微拉远留白；五道对齐的接缝汇成一道克制呼吸的琥珀金细线，画面上方呈现干净编号标识 SeeInside · 01，克制收尾。",
+        "mute_labels": [
+          "SeeInside · 01",
+          "五道齐平的缝隙"
+        ]
+      },
+      "sfx_cues": [
+        {
+          "type": "closing_tone",
+          "at_progress": 0.55
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "episode_id": "001-pin-tumbler-lock",
+  "series_number": "01",
+  "badge": "SeeInside · 01",
+  "title": "钥匙锯齿差半毫米就拧不动，锁芯里到底藏着什么机关？",
+  "short_cover_title": "钥匙差半毫米，为什么死活拧不动？",
+  "topic_category": "日常机械 · 弹子锁原理",
+  "target_duration_sec": [60, 72],
+  "target_char_count": [220, 265],
+  "hook_0_3s": {
+    "visual": "Frame 0 零淡入：暗色蓝图 X 光特写，黄铜钥匙插在深钢锁芯里，标尺高亮其中一个锯齿偏差 0.5mm，右侧旋转箭头发力扭动 → 哐当硬卡死并伴随微震动。",
+    "on_screen_text": "差 0.5 毫米，死活拧不动？",
+    "spoken_intent": "零术语直抛日常反常悬念：一把钥匙上的锯齿只要差半毫米，插进去就死活拧不动。"
+  },
+  "counterexample_3_18s": {
+    "visual": "笨办法 1：如果锁里只有一根实心铁销卡住锁芯，拿根铁丝往上一顶，铁销整根退进锁体，锁芯一拧就开（红标：一捅就开 ❌）。笨办法 2：把铁销焊死，贼打不开，但真钥匙也彻底废了。",
+    "core_paradox": "既要挡住外力，又要让真钥匙一拧就开，纯机械不插电怎么做到？"
+  },
+  "core_trick_18_55s": {
+    "single_trick": "分体弹子（下弹子 + 上弹子）与剪切线对齐",
+    "anatomy_orientation": "标准上置弹子结构：弹簧在最上方，依次向下压着上弹子（冷银钢）和下弹子（暖黄铜），钥匙从下方钥匙槽插入，锯齿朝上顶起下弹子。",
+    "wrong_key_bidirectional_jam": {
+      "too_low_valley": "锯齿槽切太深（低谷）→ 下弹子顶得不够高 → 上弹子依然挂在剪切线下方卡进锁芯 → 拧不动。",
+      "too_high_peak": "锯齿峰太高（切太浅）→ 下弹子被顶得太高 → 下弹子自己捅过剪切线插进锁体 → 照样拧不动。"
+    },
+    "right_key_payoff": "只有齿形分毫不差的真钥匙推进去，5 组高低不同的下弹子同时被顶到刚好高度，5 道分体切口瞬间齐刷刷排成一条发光的直线（剪切线），锁芯 90° 丝滑旋转，锁舌缩回解锁。",
+    "combination_scale": "5 组弹子配合多个高度档位，凭半毫米级齿差就能衍生出数千种不同钥匙，全程不插电、没芯片。"
+  },
+  "ending_55_70s": {
+    "visual": "镜头微拉远，暗蓝图背景中 5 组弹子切口汇成一道克制的琥珀金细线缓缓呼吸，无鸡汤升华。",
+    "closing_line": "不插电，也没芯片，全靠五道齐平的缝隙，把错的钥匙全部挡在门外。"
+  },
+  "visual_rules": {
+    "resolution": "1080x1920",
+    "fps": 30,
+    "colorspace": "bt709",
+    "palette": {
+      "bg_deep": "#070B12",
+      "bg_mid": "#0C1320",
+      "primary_accent": "#F5A623",
+      "danger_accent": "#FF574D",
+      "xray_cyan": "#D8EEFF",
+      "brass_key_pin": "#E6B35A",
+      "steel_driver_pin": "#9FB4C9"
+    },
+    "douyin_safe_zone": {
+      "top_clear_px": 230,
+      "right_ui_x": 920,
+      "right_ui_y_start": 880,
+      "bottom_ui_y": 1560
+    }
+  }
+}
